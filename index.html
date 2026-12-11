@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ICIS 2026 Paper-a-thon: Value sensitive design and generative AI ecosystems</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #cbd5e1;
+      --primary: #0f2942;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --text: #1e293b;
+      --muted: #475569;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f2942 0%, #1e3a5f 100%);
+      color: #ffffff;
+      padding: 2rem 1.5rem;
+      border-bottom: 4px solid #3b82f6;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      margin: 0 0 0.5rem 0;
+      font-size: 1.75rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .meta-bar {
+      font-size: 0.95rem;
+      color: #e2e8f0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .meta-divider {
+      opacity: 0.5;
+    }
+
+    nav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 6px rgba(15, 41, 66, 0.04);
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+      padding: 0.5rem 1.5rem;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      padding: 0.7rem 1.15rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      border-radius: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      background: var(--surface-alt);
+      color: var(--primary);
+    }
+
+    .tab-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    main {
+      padding: 2rem 1.5rem 4rem 1.5rem;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      color: var(--primary);
+      margin-top: 0;
+      margin-bottom: 1rem;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.4rem;
+    }
+
+    h3 {
+      font-size: 1.12rem;
+      color: var(--primary);
+      margin-top: 0;
+      margin-bottom: 0.65rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.4rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+    }
+
+    .card-accent {
+      border-top: 4px solid var(--accent);
+    }
+
+    .card-teal {
+      border-top: 4px solid var(--teal);
+    }
+
+    .card-amber {
+      border-top: 4px solid var(--amber);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.5rem;
+      font-size: 0.92rem;
+      background: var(--surface);
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.65rem 0.8rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-alt);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .kpi-value {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.25rem;
+    }
+
+    .kpi-label {
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .diagram-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .ecosystem-outer {
+      border: 2px dashed var(--teal);
+      background: var(--teal-soft);
+      border-radius: 10px;
+      padding: 1.25rem;
+    }
+
+    .ecosystem-label {
+      font-weight: 700;
+      color: var(--teal);
+      margin-bottom: 0.75rem;
+      font-size: 0.95rem;
+    }
+
+    .ecosystem-actors {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .actor-pill {
+      background: #ffffff;
+      border: 1px solid #99f6e4;
+      padding: 0.5rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .vsd-inner {
+      border: 2px solid var(--accent);
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 1.25rem;
+    }
+
+    .vsd-nodes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 0.75rem;
+    }
+
+    .node-btn {
+      text-align: left;
+      background: var(--accent-soft);
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 1rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .node-btn:hover, .node-btn.selected {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .node-btn strong {
+      display: block;
+      font-size: 0.98rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .node-detail-drawer {
+      margin-top: 1rem;
+      background: var(--surface-alt);
+      border-left: 4px solid var(--accent);
+      padding: 1rem 1.25rem;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      align-items: center;
+    }
+
+    input[type="text"], select {
+      padding: 0.55rem 0.8rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.92rem;
+      background: #ffffff;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 0.18rem 0.55rem;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .tag-core { background: #dbeafe; color: #1e40af; }
+    .tag-unused { background: #fef3c7; color: #92400e; }
+    .tag-check { background: #f1f5f9; color: #334155; }
+
+    ul {
+      padding-left: 1.2rem;
+      margin: 0.4rem 0;
+    }
+
+    li {
+      margin-bottom: 0.45rem;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      padding: 1.5rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="badge">ICIS 2026 Paper-a-thon research proposal</div>
+    <h1>Designing for trust and autonomy in generative AI ecosystems: An empirical value sensitive design approach</h1>
+    <div class="meta-bar">
+      <span><strong>Lead:</strong> Amogha Sudarshan (Former AI Engineer, PhD candidate, Trinity College, Dublin)</span>
+      <span class="meta-divider">|</span>
+      <span><strong>Dataset:</strong> Pre-registered 2x2 experiment (N = 480)</span>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="openTab(event, 'tab-pitch')">1. Executive pitch</button>
+    <button class="tab-btn" onclick="openTab(event, 'tab-theory')">2. Literature and theory map</button>
+    <button class="tab-btn" onclick="openTab(event, 'tab-dataset')">3. Dataset and headers</button>
+    <button class="tab-btn" onclick="openTab(event, 'tab-roadmap')">4. Current status and roadmap</button>
+  </div>
+</nav>
+
+<main class="container">
+
+  <!-- TAB 1: EXECUTIVE PITCH -->
+  <section id="tab-pitch" class="tab-panel active">
+    <h2>Executive pitch and experimental overview</h2>
+
+    <div class="grid-2">
+      <div class="card card-accent">
+        <h3>The workplace problem and experimental scenario</h3>
+        <ul>
+          <li><strong>The adoption bottleneck:</strong> Organizations build thousands of deep learning models, yet workplace adoption stalls because opaque black-box systems leave employees uncertain about reliability and accountability.</li>
+          <li><strong>Real-world vignette:</strong> Participants assumed the role of a marketing specialist designing a sensitive public health campaign (drug de-addiction) where using photographs of real people was inappropriate.</li>
+          <li><strong>Technical artifact:</strong> Participants interacted with a Generative Adversarial Network (GAN) trained on the open-access CelebA dataset to synthesize realistic human faces.</li>
+          <li><strong>Practitioner-scholar grounding:</strong> The task architecture and algorithmic explanations were designed directly from my prior experience as an AI engineer to ensure ecological validity.</li>
+        </ul>
+      </div>
+
+      <div class="card card-teal">
+        <h3>Pre-registered 2x2 factorial design (N = 480)</h3>
+        <p style="margin-top:0; font-size:0.92rem; color:var(--muted);">
+          Following an earlier unregistered pilot test (N = 200), the main experiment was pre-registered on AsPredicted and collected 480 complete responses across four randomized conditions.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Manipulated dimensions</th>
+              <th>High human control<br><span style="font-weight:400; font-size:0.82rem;">Can select gender/race and modify output</span></th>
+              <th>Low human control<br><span style="font-weight:400; font-size:0.82rem;">Fixed generation without customization</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>High algorithmic transparency</strong><br><span style="font-size:0.82rem; color:var(--muted);">Shows visual diagram and plain explanation of Generator and Discriminator</span></td>
+              <td><strong>Condition 1</strong><br>High transparency and high control</td>
+              <td><strong>Condition 2</strong><br>High transparency and low control</td>
+            </tr>
+            <tr>
+              <td><strong>Low algorithmic transparency</strong><br><span style="font-size:0.82rem; color:var(--muted);">Black-box interface without mechanism explanation</span></td>
+              <td><strong>Condition 3</strong><br>Low transparency and high control</td>
+              <td><strong>Condition 4</strong><br>Low transparency and low control</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <h3>Initial empirical signals (from pre-registered sample; full N = 480 SEM in progress)</h3>
+    <div class="grid-3">
+      <div class="card card-accent">
+        <div class="kpi-value">R² = 68.8%</div>
+        <div class="kpi-label">Substantial variance explained in adoption</div>
+        <p style="margin:0; font-size:0.92rem;">
+          Algorithmic transparency and trust together explain 68.8% of the variance in employees' willingness to adopt the deep learning tool. In behavioral Information Systems research, this demonstrates that epistemic clarity and trust are primary determinants of workplace acceptance rather than peripheral factors.
+        </p>
+      </div>
+
+      <div class="card card-teal">
+        <div class="kpi-value">Full mediation</div>
+        <div class="kpi-label">Trust is the transmission mechanism</div>
+        <p style="margin:0; font-size:0.92rem;">
+          When trust is included in the model, the direct path from algorithmic transparency to adoption becomes non-significant (&beta; = -0.016), while the indirect path through trust is strong and positive (&beta; = 0.176, p &lt; 0.001). Opening the black box does not automatically trigger adoption; it earns user trust, which in turn drives adoption.
+        </p>
+      </div>
+
+      <div class="card card-amber">
+        <div class="kpi-value">Control x transparency</div>
+        <div class="kpi-label">Human control acts as a conditional buffer</div>
+        <p style="margin:0; font-size:0.92rem;">
+          Human control significantly moderates algorithmic transparency (&beta; = -0.030, p = 0.045). When transparency is low or moderate, giving users manual control over generated outputs boosts adoption. Once transparency becomes very high (above 4.2 on a 5-point scale), the need for manual control levels off because users feel confident relying on the system.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: LITERATURE AND THEORY MAP -->
+  <section id="tab-theory" class="tab-panel">
+    <h2>Literature synthesis and theoretical architecture</h2>
+
+    <div class="card" style="margin-bottom:1.5rem;">
+      <h3>Why elevate an XAI adoption study into an ecosystem value sensitive design paper</h3>
+      <p>
+        Standard technology acceptance and explainable AI (XAI) studies treat transparency and user control purely as usability features that increase individual adoption intentions. However, deploying generative deep learning tools inside organizations creates ethical and governance tensions that extend beyond a single user's screen. By integrating <strong>Friedman, Kahn, and Borning's (2008) Value Sensitive Design (VSD)</strong> with <strong>Bernd Carsten Stahl's (2026) Ecosystem VSD and Critical Systems Heuristics (CSH) framework</strong>, this paper transforms empirical behavioral findings into actionable socio-technical design principles.
+      </p>
+      <p style="margin-bottom:0;">
+        Specifically, our empirical finding—that human control compensates for low algorithmic transparency, whereas high transparency reduces the burden of manual intervention—offers a concrete design rule for balancing <strong>human autonomy</strong> against <strong>automated efficiency</strong> in generative AI interfaces.
+      </p>
+    </div>
+
+    <div class="diagram-box">
+      <h3 style="margin-bottom:0.35rem;">Interactive architecture: Classic tripartite VSD embedded in a digital ecosystem</h3>
+      <p style="margin-top:0; font-size:0.9rem; color:var(--muted);">
+        Select any component below to inspect how the theoretical framework maps onto our dataset, experimental design, and architectural recommendations.
+      </p>
+
+      <div class="ecosystem-outer">
+        <div class="ecosystem-label">Outer layer: Socio-technical digital ecosystem and boundary critique (Stahl, 2026)</div>
+        <div class="ecosystem-actors">
+          <div class="actor-pill">
+            <strong>Upstream data layer (indirect stakeholders):</strong> Individuals whose photographs comprise the open-access CelebA training dataset (implicating consent, privacy, and demographic representation).
+          </div>
+          <div class="actor-pill">
+            <strong>Focal organizational layer (direct stakeholders):</strong> Marketing professionals operating the GAN tool under workplace norms, accountability pressures, and UTAUT facilitating conditions.
+          </div>
+          <div class="actor-pill">
+            <strong>Downstream societal layer (indirect stakeholders):</strong> Vulnerable public audiences viewing synthetic imagery in sensitive drug de-addiction campaigns (implicating authenticity and public trust).
+          </div>
+        </div>
+
+        <div class="vsd-inner">
+          <strong style="color:var(--primary); font-size:0.95rem;">Inner loop: Iterative tripartite VSD methodology (Friedman, Kahn, and Borning, 2008)</strong>
+          <div class="vsd-nodes">
+            <button class="node-btn selected" onclick="selectTheoryNode(this, 'conceptual')">
+              <strong>1. Conceptual investigation</strong>
+              <span>Mapping direct and indirect stakeholders, moral values, and value trade-offs.</span>
+            </button>
+            <button class="node-btn" onclick="selectTheoryNode(this, 'empirical')">
+              <strong>2. Empirical investigation</strong>
+              <span>Pre-registered 2x2 GAN experiment (N = 480) plus full UTAUT behavioral batteries.</span>
+            </button>
+            <button class="node-btn" onclick="selectTheoryNode(this, 'technical')">
+              <strong>3. Technical investigation</strong>
+              <span>Translating moderation slopes into variable-autonomy UI and provenance features.</span>
+            </button>
+            <button class="node-btn" onclick="selectTheoryNode(this, 'csh')">
+              <strong>4. CSH boundary critique</strong>
+              <span>Evaluating "what is" versus "what ought to be" across system boundaries (Stahl, 2026).</span>
+            </button>
+          </div>
+
+          <div id="theory-drawer" class="node-detail-drawer">
+            <strong>1. Conceptual investigation (Friedman, Kahn, and Borning, 2008):</strong>
+            <p style="margin:0.4rem 0 0 0;">
+              Conceptual investigations identify both direct users and indirect stakeholders affected by a technology, while clarifying human values with ethical import. In our study, <em>algorithmic transparency</em> operationalizes the epistemic values of informedness and accountability (allowing marketers to inspect how the Generator and Discriminator synthesize faces), whereas <em>human control</em> operationalizes human agency and moral responsibility (allowing marketers to specify gender and race attributes). Framing these variables as moral values—rather than mere interface widgets—explains why employees resist black-box automation when producing sensitive public health communications.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card card-accent">
+        <h3>Contribution 1: Closing VSD's technical investigation gap</h3>
+        <p style="font-size:0.93rem;">
+          Recent systematic reviews of VSD (cited in Stahl, 2026) observe that many VSD studies remain purely conceptual or descriptive, rarely completing the <strong>technical investigation</strong> phase by specifying concrete system mechanisms. Drawing on prior work as an AI engineer, this paper bridges behavioral statistics and system architecture. Rather than offering generic calls for "more explainability," we specify <strong>calibrated autonomy interfaces</strong>: generative tools that dynamically expose model provenance and mechanism diagrams when high automation is required, while providing granular attribute controls whenever underlying model processes remain opaque.
+        </p>
+      </div>
+
+      <div class="card card-teal">
+        <h3>Contribution 2: Operationalizing Stahl's (2026) ecosystem VSD</h3>
+        <p style="font-size:0.93rem;">
+          Stahl (2026) argues that modern AI artifacts cannot be evaluated in isolation because values such as trustworthiness emerge across interconnected socio-technical ecosystems—spanning training datasets, organizational workflows, and legal norms. Our study provides an empirical anchor for Stahl's conceptual framework. While our 2x2 experiment captures micro-level psychological mechanisms (trust and control), our unused UTAUT variables (Social Influence and Facilitating Conditions) capture organizational context, and our CelebA-to-campaign vignette foregrounds upstream data ethics and downstream societal impact.
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Critical systems heuristics (CSH) boundary table: Descriptive ("is") versus normative ("ought")</h3>
+      <p style="font-size:0.92rem; color:var(--muted); margin-top:0;">
+        Following Stahl (2026), embedding Ulrich's Critical Systems Heuristics into VSD forces designers to confront discrepancies between current technical practice and ethical design standards across four boundary categories:
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>CSH boundary category</th>
+            <th>Descriptive mode ("what is" in current generative AI tools)</th>
+            <th>Normative mode ("what ought to be" in value-sensitive design)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Sources of motivation</strong><br><span style="font-size:0.82rem; color:var(--muted);">Purpose and beneficiaries</span></td>
+            <td>Tools optimize for speed, photorealism, and cost reduction in content creation, often treating employee adoption purely as a productivity metric.</td>
+            <td>Systems ought to protect the dignity of both vulnerable campaign audiences and uncompensated data subjects in upstream datasets like CelebA.</td>
+          </tr>
+          <tr>
+            <td><strong>Sources of control</strong><br><span style="font-size:0.82rem; color:var(--muted);">Decision power and agency</span></td>
+            <td>Model architectures lock users into opaque "one-click" generation or shift full liability onto employees without meaningful override mechanisms.</td>
+            <td>Control ought to be dynamically calibrated: high human intervention when transparency is low, and clear auditability when automation is high.</td>
+          </tr>
+          <tr>
+            <td><strong>Sources of knowledge</strong><br><span style="font-size:0.82rem; color:var(--muted);">Expertise and transparency</span></td>
+            <td>Deep learning pipelines hide training data provenance and Generator-Discriminator mechanics behind proprietary interfaces assuming technical expertise.</td>
+            <td>Interfaces ought to provide plain-language visual explanations of how outputs are synthesized so non-engineer employees can calibrate trust.</td>
+          </tr>
+          <tr>
+            <td><strong>Sources of legitimacy</strong><br><span style="font-size:0.82rem; color:var(--muted);">Accountability and consent</span></td>
+            <td>Synthetic faces trained on public celebrity datasets are deployed in sensitive public domains without clear disclosure or governance guardrails.</td>
+            <td>Organizations ought to establish explicit provenance disclosures and ethical sign-off protocols before deploying synthetic media publicly.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TAB 3: DATASET AND HEADERS -->
+  <section id="tab-dataset" class="tab-panel">
+    <h2>Dataset explorer and complete variable codebook</h2>
+
+    <div class="card" style="margin-bottom:1.25rem;">
+      <p style="margin:0; font-size:0.94rem;">
+        <strong>Source file:</strong> <code>ExperimentAIToolAdoptionV3Sep2023_Copy.csv</code> &nbsp;|&nbsp;
+        <strong>Total rows:</strong> 480 pre-registered participants &nbsp;|&nbsp;
+        <strong>Governance note:</strong> Raw participant-level records are maintained in a private repository for authorized Paper-a-thon co-authors; all construct headers, coding legends, and analytical roles are documented below.
+      </p>
+    </div>
+
+    <div class="filter-bar">
+      <input type="text" id="headerSearch" onkeyup="filterHeaders()" placeholder="Search header, Qualtrics ID, or construct..." style="min-width:290px;" />
+      <select id="statusFilter" onchange="filterHeaders()">
+        <option value="all">Filter by paper status (all variables)</option>
+        <option value="core">Core model (used in initial draft)</option>
+        <option value="unused">Unused batteries (ready for Paper-a-thon)</option>
+        <option value="check">Manipulation checks and controls</option>
+      </select>
+    </div>
+
+    <table id="headersTable">
+      <thead>
+        <tr>
+          <th>Header / Qualtrics ID</th>
+          <th>Construct and variable description</th>
+          <th>Scale and coding legend</th>
+          <th>Status in paper</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr data-status="core">
+          <td><code>Condition</code> / <code>ATCondition</code> / <code>HCCondition</code></td>
+          <td>Manipulated experimental assignment across the 2x2 factorial design (Algorithmic Transparency High/Low x Human Control High/Low).</td>
+          <td>Categorical factors (Conditions 1 to 4; Binary 0/1 indicators)</td>
+          <td><span class="tag tag-core">Core causal IV</span></td>
+        </tr>
+        <tr data-status="core">
+          <td><code>IVMedMod_1</code> – <code>IVMedMod_4</code><br><span style="font-size:0.82rem; color:var(--muted);">(QID27_1 – QID27_4)</span></td>
+          <td><strong>Willingness to adopt (Behavioral Intention):</strong> Employee intention and readiness to adopt the deep learning tool for workplace tasks.</td>
+          <td>7-point Likert (1 = Strongly disagree to 7 = Strongly agree)</td>
+          <td><span class="tag tag-core">Core dependent variable</span></td>
+        </tr>
+        <tr data-status="check">
+          <td><code>IVMedMod_5</code><br><span style="font-size:0.82rem; color:var(--muted);">(QID27_5)</span></td>
+          <td><strong>Algorithmic transparency manipulation check:</strong> Single-item check verifying perceived transparency across conditions.</td>
+          <td>7-point Likert (1–7); restricted strictly to Phase 2 check</td>
+          <td><span class="tag tag-check">Manipulation check</span></td>
+        </tr>
+        <tr data-status="core">
+          <td><code>IVMedMod_6</code> – <code>IVMedMod_9</code><br><span style="font-size:0.82rem; color:var(--muted);">(QID27_6 – QID27_9)</span></td>
+          <td><strong>Perceived algorithmic transparency:</strong> Degree to which users understand how the GAN processes inputs and generates facial images.</td>
+          <td>7-point Likert (1 = Strongly disagree to 7 = Strongly agree)</td>
+          <td><span class="tag tag-core">Core perception scale</span></td>
+        </tr>
+        <tr data-status="core">
+          <td><code>IVMedMod_10</code> – <code>IVMedMod_13</code><br><span style="font-size:0.82rem; color:var(--muted);">(QID27_10 – QID27_13)</span></td>
+          <td><strong>Trust in the AI tool:</strong> Perceived reliability, truthfulness, and comfort relying on the deep learning system's outputs.</td>
+          <td>7-point Likert (1 = Strongly disagree to 7 = Strongly agree)</td>
+          <td><span class="tag tag-core">Core mediator</span></td>
+        </tr>
+        <tr data-status="core">
+          <td><code>IVMedMod_14</code> – <code>IVMedMod_16</code><br><span style="font-size:0.82rem; color:var(--muted);">(QID27_14 – QID27_16)</span></td>
+          <td><strong>Perceived human control:</strong> Ability to choose, steer, and modify the generated image output according to user criteria.</td>
+          <td>7-point Likert (1 = Strongly disagree to 7 = Strongly agree)</td>
+          <td><span class="tag tag-core">Core moderator</span></td>
+        </tr>
+        <tr data-status="check">
+          <td><code>IVMedMod_17</code><br><span style="font-size:0.82rem; color:var(--muted);">(QID27_17)</span></td>
+          <td><strong>Human control manipulation check:</strong> Single-item check verifying perceived control across conditions.</td>
+          <td>7-point Likert (1–7); restricted strictly to Phase 2 check</td>
+          <td><span class="tag tag-check">Manipulation check</span></td>
+        </tr>
+        <tr data-status="unused">
+          <td><code>UTAUTQuestions_1</code> – <code>UTAUTQuestions_13</code><br><span style="font-size:0.82rem; color:var(--muted);">(QID40_1 – QID40_13)</span></td>
+          <td><strong>Performance expectancy (PE) and effort expectancy (EE):</strong> Full UTAUT batteries measuring perceived productivity gains and ease of use.</td>
+          <td>7-point Likert (1 = Strongly disagree to 7 = Strongly agree)</td>
+          <td><span class="tag tag-unused">Unused (to add in SEM)</span></td>
+        </tr>
+        <tr data-status="unused">
+          <td><code>QID37</code> / <code>AIExpYesNo</code></td>
+          <td><strong>Prior workplace AI experience:</strong> Screening item asking whether the participant has previously used AI tools at work.</td>
+          <td>Binary coding (0 = No, 1 = Yes); branches into SI and FC</td>
+          <td><span class="tag tag-unused">Unused grouping / moderator</span></td>
+        </tr>
+        <tr data-status="unused">
+          <td><code>SIandFC_1</code> – <code>SIandFC_9</code><br><span style="font-size:0.82rem; color:var(--muted);">(QID45_1 – QID45_9)</span></td>
+          <td><strong>Social influence (SI) and facilitating conditions (FC):</strong> Organizational peer norms and technical support (answered by AIExp = Yes subsample).</td>
+          <td>7-point Likert (1 = Strongly disagree to 7 = Strongly agree)</td>
+          <td><span class="tag tag-unused">Unused ecosystem context</span></td>
+        </tr>
+        <tr data-status="unused">
+          <td><code>ImageChoice1</code> – <code>ImageChoice4</code><br><span style="font-size:0.82rem; color:var(--muted);">(QID60 – QID63)</span></td>
+          <td><strong>Image satisfaction:</strong> Participant satisfaction ratings for the four synthetic faces generated during the marketing task.</td>
+          <td>5-point Likert (1 = Extremely dissatisfied to 5 = Extremely satisfied)</td>
+          <td><span class="tag tag-unused">Unused outcome variable</span></td>
+        </tr>
+        <tr data-status="unused">
+          <td><code>BackButtonCount</code></td>
+          <td><strong>Exercised behavioral control:</strong> Objective telemetry tracking whether participants in high-control conditions went back to customize gender/race.</td>
+          <td>Numeric count (contrasts offered vs. exercised control)</td>
+          <td><span class="tag tag-unused">Unused behavioral proxy</span></td>
+        </tr>
+        <tr data-status="check">
+          <td><code>Age</code>, <code>Gender</code>, <code>Ethnicity</code>, <code>Education</code>, <code>Employment</code></td>
+          <td><strong>Participant demographics:</strong> Baseline covariates used to verify randomization balance across the four experimental cells.</td>
+          <td>Numeric and categorical codes (Female = 1, Male = 2)</td>
+          <td><span class="tag tag-check">Randomization and controls</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- TAB 4: ROADMAP -->
+  <section id="tab-roadmap" class="tab-panel">
+    <h2>Current status and Paper-a-thon execution roadmap</h2>
+
+    <div class="grid-3">
+      <div class="card card-teal">
+        <h3>Completed prior to ICIS 2026</h3>
+        <ul>
+          <li><strong>Pilot validation:</strong> Ran an initial unregistered pilot study (N = 200) to refine experimental stimuli and construct reliability.</li>
+          <li><strong>Pre-registration:</strong> Registered the 2x2 experimental design and hypotheses on AsPredicted.</li>
+          <li><strong>Full data collection:</strong> Collected N = 480 complete responses on Qualtrics via Prolific with embedded behavioral telemetry.</li>
+          <li><strong>Analysis playbook:</strong> Built a 10-phase statistical analysis protocol covering data hygiene, CFA, factor-weighted composites, ANOVA, and SEM.</li>
+        </ul>
+      </div>
+
+      <div class="card card-accent">
+        <h3>Paper-a-thon sprint (Saturday and Sunday)</h3>
+        <ul>
+          <li><strong>Theoretical positioning:</strong> Finalize the synthesis of classic tripartite VSD (Friedman et al., 2008) and Ecosystem VSD with CSH (Stahl, 2026) with mentors.</li>
+          <li><strong>Full N = 480 SEM estimation:</strong> Execute Phases 4 through 8 of the playbook, integrating unused UTAUT constructs (PE, EE, SI, FC) alongside transparency, trust, and human control.</li>
+          <li><strong>Behavioral telemetry check:</strong> Analyze <code>BackButtonCount</code> and <code>ImageSatisfaction</code> to compare offered versus exercised human control.</li>
+          <li><strong>Editor pitch:</strong> Present the unified empirical-plus-design contribution to the senior journal editors panel on Sunday afternoon.</li>
+        </ul>
+      </div>
+
+      <div class="card card-amber">
+        <h3>Post-ICIS target milestones</h3>
+        <ul>
+          <li><strong>Technical VSD specification:</strong> Develop concrete UI wireframes and architectural design principles for calibrated-autonomy generative AI tools.</li>
+          <li><strong>Robustness appendices:</strong> Complete outlier sensitivity checks, common method bias tests, and Johnson-Neyman spotlight plots.</li>
+          <li><strong>Journal submission:</strong> Target a premier Information Systems outlet such as the <em>European Journal of Information Systems (EJIS)</em> or <em>Journal of the Association for Information Systems (JAIS)</em>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Prepared for the ICIS 2026 Paper-a-thon &nbsp;|&nbsp; Amogha Sudarshan, Trinity College, Dublin
+</footer>
+
+<script>
+  function openTab(evt, tabId) {
+    const panels = document.querySelectorAll('.tab-panel');
+    const buttons = document.querySelectorAll('.tab-btn');
+    panels.forEach(p => p.classList.remove('active'));
+    buttons.forEach(b => b.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    evt.currentTarget.classList.add('active');
+  }
+
+  const theoryContent = {
+    conceptual: {
+      title: "1. Conceptual investigation (Friedman, Kahn, and Borning, 2008)",
+      body: "Conceptual investigations identify both direct users and indirect stakeholders affected by a technology, while clarifying human values with ethical import. In our study, algorithmic transparency operationalizes the epistemic values of informedness and accountability (allowing marketers to inspect how the Generator and Discriminator synthesize faces), whereas human control operationalizes human agency and moral responsibility (allowing marketers to specify gender and race attributes). Framing these variables as moral values—rather than mere interface widgets—explains why employees resist black-box automation when producing sensitive public health communications."
+    },
+    empirical: {
+      title: "2. Empirical investigation (pre-registered 2x2 experiment, N = 480)",
+      body: "Empirical investigations evaluate how stakeholders apprehend and prioritize competing values in realistic interactive contexts. Our pre-registered 2x2 online experiment tests how manipulated algorithmic transparency and human control shape trust and adoption among 480 workplace participants. Crucially, the dataset also captures full UTAUT organizational variables (Performance Expectancy, Effort Expectancy, Social Influence, and Facilitating Conditions) alongside behavioral telemetry (BackButtonCount), allowing us to distinguish between offered control and exercised control."
+    },
+    technical: {
+      title: "3. Technical investigation (variable-autonomy AI interface design)",
+      body: "Technical investigations translate conceptual and empirical insights into concrete system architectures and interface mechanisms. Leveraging my background as an AI engineer, our empirical moderation finding directly informs technical design: because human control boosts adoption primarily when transparency is low or moderate, generative AI systems should implement calibrated autonomy. Interfaces should pair plain-language architectural diagrams and training-data provenance cards with adjustable human-in-the-loop attribute controls."
+    },
+    csh: {
+      title: "4. Critical systems heuristics boundary critique (Stahl, 2026)",
+      body: "Stahl (2026) extends classic VSD to socio-technical digital ecosystems by embedding Ulrich's Critical Systems Heuristics (CSH) across the tripartite loop. Rather than treating the GAN interface as an isolated tool, CSH boundary critique examines the wider ecosystem—from upstream data subjects in the CelebA dataset to organizational accountability structures and downstream campaign audiences—by contrasting descriptive facts ('what is') against normative standards ('what ought to be')."
+    }
+  };
+
+  function selectTheoryNode(btn, key) {
+    document.querySelectorAll('.node-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    const drawer = document.getElementById('theory-drawer');
+    drawer.innerHTML = `<strong>${theoryContent[key].title}:</strong><p style="margin:0.4rem 0 0 0;">${theoryContent[key].body}</p>`;
+  }
+
+  function filterHeaders() {
+    const query = document.getElementById('headerSearch').value.toLowerCase();
+    const status = document.getElementById('statusFilter').value;
+    const rows = document.querySelectorAll('#headersTable tbody tr');
+
+    rows.forEach(row => {
+      const text = row.innerText.toLowerCase();
+      const rowStatus = row.getAttribute('data-status');
+      const matchesText = text.includes(query);
+      const matchesStatus = (status === 'all') || (rowStatus === status);
+      row.style.display = (matchesText && matchesStatus) ? '' : 'none';
+    });
+  }
+</script>
+
+</body>
+</html>
